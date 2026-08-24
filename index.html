@@ -1,0 +1,4544 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>🎨 Kreator stron</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+    background:#eee;
+    color:#222
+}
+
+button,input,textarea,select{font-family:inherit}
+
+header{
+    min-height:65px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:10px 20px;
+    box-shadow:0 2px 8px #0002;
+    position:sticky;
+    top:0;
+    z-index:50
+}
+
+header h1{
+    margin:0;
+    font-size:22px
+}
+
+.header-buttons{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap
+}
+
+header button{
+    border:0;
+    padding:11px 15px;
+    border-radius:7px;
+    background:#1683e8;
+    color:#fff;
+    cursor:pointer
+}
+
+header button:hover{background:#0d70ca}
+
+header button:disabled{
+    opacity:.45;
+    cursor:not-allowed
+}
+
+.kreator{
+    display:flex;
+    height:calc(100vh - 65px);
+    min-height:650px
+}
+
+.panel{
+    width:250px;
+    flex:0 0 250px;
+    background:#fff;
+    padding:15px;
+    border-right:1px solid #ddd;
+    overflow-y:auto
+}
+
+.panel h2,
+.edycja h2{
+    margin-top:5px
+}
+
+.panel button.add{
+    width:100%;
+    padding:13px;
+    margin-bottom:8px;
+    border:1px solid #ddd;
+    border-radius:7px;
+    background:#f8f8f8;
+    cursor:pointer;
+    text-align:left;
+    font-size:15px
+}
+
+.panel button.add:hover{
+    background:#e8f3ff
+}
+
+.obszar{
+    flex:1;
+    padding:45px 55px;
+    overflow:auto;
+    min-width:0
+}
+
+.strona{
+    background:#fff;
+    min-height:850px;
+    max-width:1050px;
+    margin:0 auto;
+    padding:55px;
+    border-radius:10px;
+    box-shadow:0 2px 12px #0002
+}
+
+.element{
+    position:relative;
+    padding:12px;
+    margin-bottom:10px;
+    border:2px solid transparent;
+    cursor:grab
+}
+
+.element:hover{
+    border:2px dashed #1683e8
+}
+
+.element.aktywny{
+    border:2px solid #1683e8
+}
+
+.element.przeciagany{
+    opacity:.4
+}
+
+.element h1{
+    font-size:40px;
+    margin:0
+}
+
+.element p{
+    font-size:18px;
+    line-height:1.5;
+    white-space:pre-line;
+    margin:0
+}
+
+.miejsce-na-zdjecie{
+    width:100%;
+    height:300px;
+    background:#eee;
+    border:3px dashed #aaa;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#666;
+    font-size:28px;
+    font-weight:bold;
+    cursor:pointer;
+    text-align:center
+}
+
+.miejsce-na-zdjecie:hover{
+    background:#e5e5e5;
+    border-color:#1683e8
+}
+
+.element img{
+    display:block;
+    max-width:100%;
+    height:auto;
+    margin:auto;
+    border-radius:10px
+}
+
+.galeria{
+    display:grid;
+    gap:12px
+}
+
+.galeria.g2{
+    grid-template-columns:repeat(2,1fr)
+}
+
+.galeria.g3{
+    grid-template-columns:repeat(3,1fr)
+}
+
+.galeria.g4{
+    grid-template-columns:repeat(4,1fr)
+}
+
+.galeria-slot{
+    min-width:0
+}
+
+.galeria-slot img{
+    width:100%;
+    height:210px;
+    object-fit:cover
+}
+
+.galeria-slot .miejsce-na-zdjecie{
+    height:210px;
+    font-size:18px
+}
+
+.grupa-przyciskow{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:center
+}
+
+.przycisk-element{
+    display:inline-block;
+    width:auto;
+    margin-bottom:0;
+    padding:5px
+}
+
+.przycisk-element a,
+.site-button{
+    display:block;
+    min-width:120px;
+    padding:14px 28px;
+    background:#1683e8;
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    text-align:center
+}
+
+.tekst-przycisk{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px
+}
+
+.tekst-przycisk .tp-tekst{
+    flex:1;
+    min-width:0
+}
+
+.tekst-przycisk .tp-przycisk{
+    flex:0 0 auto
+}
+
+.tekst-zdjecie{
+    display:flex;
+    align-items:center;
+    gap:30px
+}
+
+.tekst-zdjecie .tz-tekst{
+    flex:1;
+    min-width:0
+}
+
+.tekst-zdjecie .tz-zdjecie{
+    flex:0 0 42%;
+    min-width:0
+}
+
+.tekst-zdjecie .tz-zdjecie img{
+    width:100%;
+    max-height:400px;
+    object-fit:cover
+}
+
+.tekst-zdjecie .miejsce-na-zdjecie{
+    height:260px;
+    font-size:20px
+}
+
+.separator{
+    border:0;
+    border-top:2px solid #ccc
+}
+
+.spacer{
+    height:60px
+}
+
+.edycja{
+    width:320px;
+    flex:0 0 320px;
+    background:#fff;
+    border-left:1px solid #ddd;
+    padding:18px;
+    overflow-y:auto
+}
+
+.edycja input:not([type=color]),
+.edycja textarea,
+.edycja select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:14px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px
+}
+
+.edycja input[type=color]{
+    display:block;
+    width:100%;
+    height:48px;
+    padding:3px;
+    margin-top:5px;
+    margin-bottom:14px;
+    border:1px solid #ccc;
+    border-radius:7px;
+    background:#fff;
+    cursor:pointer
+}
+
+.edycja textarea{
+    min-height:110px;
+    resize:vertical
+}
+
+.edycja label{
+    font-weight:bold;
+    font-size:14px;
+    display:block
+}
+
+.usun,
+.niebieski{
+    width:100%;
+    padding:11px;
+    border:0;
+    color:#fff;
+    border-radius:7px;
+    cursor:pointer
+}
+
+.usun{
+    background:#e53935
+}
+
+.usun:hover{
+    background:#c62828
+}
+
+.niebieski{
+    background:#1683e8;
+    margin-bottom:8px
+}
+
+.niebieski:hover{
+    background:#0d70ca
+}
+
+.sekcja{
+    border-top:1px solid #ddd;
+    margin-top:15px;
+    padding-top:12px
+}
+
+.sekcja h3{
+    font-size:15px;
+    margin:0 0 10px
+}
+
+.strony-lista{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:8px
+}
+
+.strona-tab{
+    display:flex;
+    align-items:center;
+    gap:5px
+}
+
+.strona-tab button:first-child{
+    flex:1;
+    text-align:left;
+    padding:10px;
+    border:1px solid #ddd;
+    background:#f8f8f8;
+    border-radius:7px;
+    cursor:pointer
+}
+
+.strona-tab button:first-child.aktywna{
+    background:#1683e8;
+    color:#fff;
+    border-color:#1683e8
+}
+
+.strona-tab .usun-strone{
+    border:0;
+    background:#fee;
+    color:#c62828;
+    border-radius:6px;
+    padding:8px;
+    cursor:pointer
+}
+
+.nowa-strona{
+    display:flex;
+    gap:6px
+}
+
+.nowa-strona input{
+    flex:1;
+    min-width:0;
+    padding:9px;
+    border:1px solid #ccc;
+    border-radius:6px
+}
+
+.nowa-strona button{
+    border:0;
+    background:#1683e8;
+    color:#fff;
+    border-radius:6px;
+    padding:9px 12px;
+    cursor:pointer
+}
+
+.instrukcja{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#0008;
+    z-index:1000;
+    align-items:center;
+    justify-content:center;
+    padding:20px
+}
+
+.okno{
+    background:#fff;
+    width:100%;
+    max-width:700px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:25px;
+    border-radius:12px
+}
+
+.okno h2{
+    margin-top:0
+}
+
+.krok{
+    background:#f5f5f5;
+    padding:16px;
+    margin:10px 0;
+    border-radius:8px;
+    line-height:1.55
+}
+
+.krok b{
+    font-size:16px
+}
+
+.krok ul{
+    margin-bottom:5px
+}
+
+.zamknij{
+    background:#1683e8;
+    color:#fff;
+    border:0;
+    padding:11px 18px;
+    border-radius:7px;
+    cursor:pointer
+}
+
+/* =========================================================
+   PASEK PODSTRON
+========================================================= */
+
+.pasek-podstron{
+    max-width:1050px;
+    margin:0 auto 15px;
+    padding:9px;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 2px 8px #0002;
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap
+}
+
+.pasek-podstron.ukryty{
+    display:none
+}
+
+.pasek-podstron button{
+    border:0;
+    padding:9px 14px;
+    border-radius:7px;
+    background:#eee;
+    cursor:pointer
+}
+
+.pasek-podstron button.aktywna{
+    background:#1683e8;
+    color:#fff
+}
+
+@media(max-width:1050px){
+
+    .edycja{
+        width:290px;
+        flex-basis:290px
+    }
+
+    .panel{
+        width:220px;
+        flex-basis:220px
+    }
+
+    .obszar{
+        padding:20px
+    }
+
+    .strona{
+        padding:30px
+    }
+}
+
+@media(max-width:800px){
+
+    .edycja{
+        display:none
+    }
+
+    .panel{
+        width:220px;
+        flex-basis:220px
+    }
+}
+
+@media(max-width:600px){
+
+    header{
+        height:auto;
+        flex-wrap:wrap;
+        position:static
+    }
+
+    .kreator{
+        display:block;
+        height:auto
+    }
+
+    .panel{
+        width:100%;
+        border-right:0
+    }
+
+    .obszar{
+        padding:10px
+    }
+
+    .strona{
+        padding:20px;
+        min-height:650px
+    }
+
+    .miejsce-na-zdjecie{
+        height:220px;
+        font-size:22px
+    }
+
+    .galeria.g3,
+    .galeria.g4{
+        grid-template-columns:repeat(2,1fr)
+    }
+
+    .tekst-przycisk,
+    .tekst-zdjecie{
+        flex-direction:column;
+        align-items:stretch
+    }
+
+    .tekst-przycisk .tp-przycisk{
+        width:100%
+    }
+
+    .tekst-przycisk .site-button{
+        width:100%
+    }
+
+    .tekst-zdjecie .tz-zdjecie{
+        flex:1
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🎨 Kreator stron</h1>
+
+<div class="header-buttons">
+
+<button id="cofnij">
+↩ Cofnij
+</button>
+
+<button id="ponow">
+↪ Ponów
+</button>
+
+<button id="zapisz">
+💾 Zapisz
+</button>
+
+<button id="instrukcjaBtn">
+📖 Jak opublikować?
+</button>
+
+<button id="pobierz">
+⬇ Pobierz stronę
+</button>
+
+</div>
+
+</header>
+
+<div class="kreator">
+
+<div class="panel">
+
+<h2>➕ Dodaj</h2>
+
+<button class="add" data-add="naglowek">
+🔤 Nagłówek
+</button>
+
+<button class="add" data-add="tekst">
+📝 Tekst
+</button>
+
+<button class="add" data-add="obrazek">
+🖼️ Zdjęcie
+</button>
+
+<button class="add" data-gallery="2">
+🖼️🖼️ Galeria 2 zdjęć
+</button>
+
+<button class="add" data-gallery="3">
+🖼️🖼️🖼️ Galeria 3 zdjęć
+</button>
+
+<button class="add" data-gallery="4">
+🖼️🖼️🖼️🖼️ Galeria 4 zdjęć
+</button>
+
+<button class="add" data-add="przycisk">
+🔘 Przycisk
+</button>
+
+<button class="add" data-add="grupa">
+🔘🔘 Grupa przycisków
+</button>
+
+<button class="add" data-add="tekstprzycisk">
+📝➡️ Tekst + przycisk
+</button>
+
+<button class="add" data-add="tekstzdjecie">
+📝🖼️ Tekst + zdjęcie
+</button>
+
+<button class="add" data-add="separator">
+➖ Separator
+</button>
+
+<button class="add" data-add="spacer">
+↕️ Odstęp
+</button>
+
+
+<div class="sekcja">
+
+<h3>🌐 Podstrony</h3>
+
+<div id="stronyLista" class="strony-lista"></div>
+
+<div class="nowa-strona">
+
+<input
+id="nazwaNowejStrony"
+placeholder="Nazwa podstrony">
+
+<button id="dodajPodstroneBtn">
++
+</button>
+
+</div>
+
+</div>
+
+
+<div class="sekcja">
+
+<h3>🎨 Wygląd strony</h3>
+
+<label for="kolorTla">
+Kolor tła
+</label>
+
+<input
+id="kolorTla"
+type="color"
+value="#ffffff">
+
+<label for="czcionkaTla">
+Główna czcionka
+</label>
+
+<select id="czcionkaTla">
+
+<option value="Arial, sans-serif">
+Arial
+</option>
+
+<option value="Georgia, serif">
+Georgia
+</option>
+
+<option value="Verdana, sans-serif">
+Verdana
+</option>
+
+</select>
+
+</div>
+
+<hr>
+
+<button class="add" id="wyczyscBtn">
+🗑️ Wyczyść wszystko
+</button>
+
+<p style="font-size:12px;color:#666">
+Projekt zapisuje się automatycznie w tej przeglądarce.
+</p>
+
+</div>
+
+
+<div class="obszar">
+
+<!--
+    Pasek jest ukrywany przez JavaScript,
+    gdy istnieje tylko jedna strona.
+-->
+
+<div
+id="pasekPodstron"
+class="pasek-podstron">
+</div>
+
+<div
+id="strona"
+class="strona">
+</div>
+
+</div>
+
+
+<div class="edycja">
+
+<h2>⚙️ Edycja</h2>
+
+<div id="panelEdycji">
+
+<p>
+Kliknij element, aby go edytować.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     INSTRUKCJA PUBLIKOWANIA
+========================================================= -->
+
+<div
+class="instrukcja"
+id="instrukcja">
+
+<div class="okno">
+
+<h2>
+📖 Jak opublikować stronę?
+</h2>
+
+<p>
+Gotową stronę możesz najpierw pobrać z kreatora jako plik HTML,
+a następnie umieścić ją na wybranym hostingu.
+</p>
+
+
+<div class="krok">
+
+<b>
+1. Najpierw przygotuj stronę
+</b>
+
+<p>
+W kreatorze dodaj wszystkie elementy, które mają znaleźć się
+na stronie:
+</p>
+
+<ul>
+
+<li>nagłówki,</li>
+<li>teksty,</li>
+<li>zdjęcia,</li>
+<li>galerie,</li>
+<li>przyciski,</li>
+<li>podstrony,</li>
+<li>elementy „Tekst + zdjęcie”.</li>
+
+</ul>
+
+<p>
+Sprawdź również kolory tła i główną czcionkę.
+</p>
+
+</div>
+
+
+<div class="krok">
+
+<b>
+2. Sprawdź podstrony
+</b>
+
+<p>
+Jeżeli korzystasz z podstron, przełącz każdą z nich na pasku
+nad podglądem i sprawdź, czy wszystko wygląda poprawnie.
+</p>
+
+<p>
+Podczas eksportowania wszystkie utworzone podstrony zostaną
+zapisane w pobranym pliku.
+</p>
+
+</div>
+
+
+<div class="krok">
+
+<b>
+3. Pobierz gotową stronę
+</b>
+
+<p>
+Kliknij znajdujący się u góry przycisk:
+</p>
+
+<p>
+<b>
+⬇ Pobierz stronę
+</b>
+</p>
+
+<p>
+Przeglądarka pobierze plik:
+</p>
+
+<p>
+<b>
+moja-strona.html
+</b>
+</p>
+
+<p>
+To jest gotowa strona internetowa w formacie HTML.
+</p>
+
+</div>
+
+
+<div class="krok">
+
+<b>
+4. Wybierz hosting
+</b>
+
+<p>
+Hosting to miejsce na serwerze, na którym przechowywane są
+pliki Twojej strony.
+</p>
+
+<p>
+Dla prostej strony HTML nie potrzebujesz drogiego serwera.
+Na początek warto szukać hostingu oferującego:
+</p>
+
+<ul>
+
+<li>obsługę zwykłych plików HTML,</li>
+<li>darmowy certyfikat SSL/HTTPS,</li>
+<li>menedżer plików albo dostęp FTP/SFTP,</li>
+<li>możliwość podpięcia własnej domeny.</li>
+
+</ul>
+
+<p>
+Do prostych projektów możesz rozważyć np. GitHub Pages,
+Netlify, Cloudflare Pages albo klasyczny hosting WWW.
+</p>
+
+</div>
+
+
+<div class="krok">
+
+<b>
+5. Jeśli wybierzesz zwykły hosting
+</b>
+
+<p>
+Po zakupieniu hostingu otrzymasz dostęp do panelu zarządzania.
+Znajdź w nim menedżer plików albo dane do połączenia FTP/SFTP.
+</p>
+
+<p>
+Następnie:
+</p>
+
+<ol>
+
+<li>
+otwórz katalog przeznaczony na stronę,
+</li>
+
+<li>
+znajdź katalog główny strony,
+</li>
+
+<li>
+prześlij tam plik <b>moja-strona.html</b>,
+</li>
+
+<li>
+jeżeli hosting wymaga nazwy <b>index.html</b>,
+zmień nazwę pliku na <b>index.html</b>.
+</li>
+
+</ol>
+
+</div>
+
+
+<div class="krok">
+
+<b>
+6. Jeżeli chcesz własną domenę
+</b>
+
+<p>
+Możesz kupić domenę, np.:
+</p>
+
+<p>
+<b>
+mojastrona.pl
+</b>
+</p>
+
+<p>
+Następnie w panelu hostingu ustaw domenę jako adres swojej strony
+i wykonaj instrukcje hostingu dotyczące DNS.
+</p>
+
+<p>
+Po poprawnej konfiguracji użytkownicy będą mogli wejść na stronę
+bezpośrednio przez adres domeny.
+</p>
+
+</div>
+
+
+<div class="krok">
+
+<b>
+7. Sprawdź stronę po publikacji
+</b>
+
+<p>
+Po przesłaniu pliku otwórz adres strony w przeglądarce.
+Sprawdź:
+</p>
+
+<ul>
+
+<li>czy działa menu podstron,</li>
+<li>czy wyświetlają się zdjęcia,</li>
+<li>czy przyciski działają,</li>
+<li>czy strona dobrze wygląda na telefonie,</li>
+<li>czy adres zaczyna się od <b>https://</b>.</li>
+
+</ul>
+
+</div>
+
+
+<div class="krok">
+
+<b>
+💡 Ważna wskazówka
+</b>
+
+<p>
+Jeżeli strona działa poprawnie jako pobrany plik HTML,
+a po wrzuceniu na hosting nie działa, najczęściej problem
+dotyczy konfiguracji hostingu albo umieszczenia pliku
+w niewłaściwym katalogu.
+</p>
+
+<p>
+Najważniejsze jest to, żeby plik strony znajdował się
+w katalogu, z którego hosting udostępnia stronę internetową.
+</p>
+
+</div>
+
+
+<div class="krok">
+
+<b>
+✅ W skrócie
+</b>
+
+<ol>
+
+<li>Stwórz stronę w kreatorze.</li>
+<li>Sprawdź podstrony.</li>
+<li>Kliknij „⬇ Pobierz stronę”.</li>
+<li>Wybierz hosting.</li>
+<li>Prześlij plik HTML na serwer.</li>
+<li>W razie potrzeby zmień nazwę na <b>index.html</b>.</li>
+<li>Podłącz domenę, jeśli jej używasz.</li>
+<li>Otwórz adres strony i sprawdź, czy wszystko działa.</li>
+
+</ol>
+
+</div>
+
+<button
+class="zamknij"
+id="zamknijInstrukcje">
+Zamknij
+</button>
+
+</div>
+</div>
+
+
+<script>
+"use strict";
+
+
+/* =========================================================
+   USTAWIENIA
+========================================================= */
+
+var STORAGE_KEY="kreator_stron_wersja_finalna";
+
+var strony=[{
+
+    nazwa:"Strona główna",
+
+    tlo:"#ffffff",
+
+    czcionka:"Arial, sans-serif",
+
+    elementy:[]
+
+}];
+
+var aktualnaStrona=0;
+
+var aktywny=null;
+
+var przeciagany=null;
+
+var licznik=0;
+
+var historia=[];
+
+var przyszlosc=[];
+
+var blokadaHistoriiEdycji=false;
+
+
+/* =========================================================
+   PODSTAWOWE FUNKCJE
+========================================================= */
+
+function deepCopy(o){
+
+    return JSON.parse(
+        JSON.stringify(o)
+    );
+}
+
+
+function stan(){
+
+    return deepCopy({
+
+        strony:strony,
+
+        aktualnaStrona:
+            aktualnaStrona
+
+    });
+}
+
+
+function przywrocStan(s){
+
+    strony=
+        deepCopy(s.strony);
+
+    aktualnaStrona=
+        s.aktualnaStrona;
+
+    if(
+        !Array.isArray(strony) ||
+        !strony.length
+    ){
+
+        strony=[{
+
+            nazwa:"Strona główna",
+
+            tlo:"#ffffff",
+
+            czcionka:"Arial, sans-serif",
+
+            elementy:[]
+
+        }];
+
+        aktualnaStrona=0;
+    }
+
+    if(
+        aktualnaStrona>=
+        strony.length
+    ){
+
+        aktualnaStrona=
+            strony.length-1;
+    }
+
+    aktywny=null;
+}
+
+
+function zapiszHistorie(){
+
+    historia.push(
+        stan()
+    );
+
+    if(historia.length>50)
+        historia.shift();
+
+    przyszlosc=[];
+
+    aktualizujHistorie();
+}
+
+
+function zapisz(){
+
+    try{
+
+        localStorage.setItem(
+
+            STORAGE_KEY,
+
+            JSON.stringify(
+                stan()
+            )
+
+        );
+
+    }catch(e){}
+}
+
+
+function wczytaj(){
+
+    try{
+
+        var zapis=
+            localStorage.getItem(
+                STORAGE_KEY
+            );
+
+        if(!zapis)
+            return;
+
+        var dane=
+            JSON.parse(zapis);
+
+        if(
+            dane &&
+            Array.isArray(dane.strony) &&
+            dane.strony.length
+        ){
+
+            strony=dane.strony;
+
+            aktualnaStrona=
+                Number(
+                    dane.aktualnaStrona
+                )||0;
+
+            if(
+                aktualnaStrona<0 ||
+                aktualnaStrona>=strony.length
+            ){
+
+                aktualnaStrona=0;
+            }
+        }
+
+    }catch(e){}
+}
+
+
+function poZmianie(){
+
+    renderuj();
+
+    zapisz();
+
+    aktualizujHistorie();
+}
+
+
+function aktualizujHistorie(){
+
+    document.getElementById(
+        "cofnij"
+    ).disabled=!historia.length;
+
+    document.getElementById(
+        "ponow"
+    ).disabled=!przyszlosc.length;
+}
+
+
+function nowyId(){
+
+    licznik++;
+
+    return "el_"+Date.now()+"_"+licznik;
+}
+
+
+function esc(t){
+
+    return String(
+        t==null?"":t
+    )
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+
+function pobierzElement(id){
+
+    return strony[
+        aktualnaStrona
+    ].elementy.find(
+
+        function(e){
+
+            return e.id===id;
+
+        }
+
+    )||null;
+}
+
+
+/* =========================================================
+   HISTORIA
+========================================================= */
+
+function przygotujHistorieDlaPola(){
+
+    if(!blokadaHistoriiEdycji){
+
+        zapiszHistorie();
+
+        blokadaHistoriiEdycji=true;
+    }
+}
+
+
+function zakonczHistorieDlaPola(){
+
+    blokadaHistoriiEdycji=false;
+}
+
+
+/* =========================================================
+   DODAWANIE ELEMENTÓW
+========================================================= */
+
+function dodaj(typ){
+
+    zapiszHistorie();
+
+    var e={
+
+        id:nowyId(),
+
+        typ:typ
+
+    };
+
+
+    if(typ==="naglowek"){
+
+        e.tekst="Nowy nagłówek";
+
+        e.rozmiar=40;
+
+        e.kolor="#222222";
+
+        e.czcionka=
+            "Arial, sans-serif";
+
+        e.wyrownanie="left";
+    }
+
+
+    if(typ==="tekst"){
+
+        e.tekst=
+            "Wpisz tutaj swój tekst.";
+
+        e.rozmiar=18;
+
+        e.kolor="#222222";
+
+        e.czcionka=
+            "Arial, sans-serif";
+
+        e.wyrownanie="left";
+    }
+
+
+    if(typ==="obrazek"){
+
+        e.src="";
+
+        e.szerokosc=100;
+    }
+
+
+    if(typ==="przycisk"){
+
+        e.tekst=
+            "Kliknij mnie";
+
+        e.link="#";
+
+        e.kolor="#1683e8";
+
+        e.szerokosc="auto";
+    }
+
+
+    if(typ==="grupa"){
+
+        e.przyciski=[
+
+            {
+
+                tekst:"Przycisk 1",
+
+                link:"#",
+
+                kolor:"#1683e8"
+
+            },
+
+            {
+
+                tekst:"Przycisk 2",
+
+                link:"#",
+
+                kolor:"#1683e8"
+
+            }
+
+        ];
+
+        e.odstep=12;
+
+        e.wyrownanie=
+            "flex-start";
+    }
+
+
+    if(typ==="tekstprzycisk"){
+
+        e.tekst=
+            "Opis lub informacja";
+
+        e.rozmiar=18;
+
+        e.kolorTekstu="#222222";
+
+        e.czcionka=
+            "Arial, sans-serif";
+
+        e.tekstPrzycisku=
+            "Sprawdź więcej";
+
+        e.link="#";
+
+        e.kolorPrzycisku=
+            "#1683e8";
+
+        e.odstep=25;
+    }
+
+
+    if(typ==="tekstzdjecie"){
+
+        e.tekst=
+            "Wpisz tutaj tekst.";
+
+        e.rozmiar=18;
+
+        e.kolorTekstu="#222222";
+
+        e.czcionka=
+            "Arial, sans-serif";
+
+        e.wyrownanie="left";
+
+        e.src="";
+
+        e.szerokoscZdjecia=42;
+
+        e.stronaZdjecia="prawo";
+    }
+
+
+    if(typ==="spacer"){
+
+        e.wysokosc=60;
+    }
+
+
+    strony[
+        aktualnaStrona
+    ].elementy.push(e);
+
+    aktywny=e.id;
+
+    poZmianie();
+
+    pokazEdycje(e);
+}
+
+
+function dodajGalerie(ile){
+
+    zapiszHistorie();
+
+    var e={
+
+        id:nowyId(),
+
+        typ:"galeria",
+
+        ile:ile,
+
+        zdjecia:[]
+
+    };
+
+    for(
+        var i=0;
+        i<ile;
+        i++
+    ){
+
+        e.zdjecia.push("");
+    }
+
+    strony[
+        aktualnaStrona
+    ].elementy.push(e);
+
+    aktywny=e.id;
+
+    poZmianie();
+
+    pokazEdycje(e);
+}
+
+
+/* =========================================================
+   HTML ELEMENTÓW
+========================================================= */
+
+function htmlElementu(e,eksport){
+
+    var id=esc(e.id);
+
+
+    if(e.typ==="naglowek"){
+
+        return `
+<div class="element" data-id="${id}">
+
+<h1 style="
+font-size:${Number(e.rozmiar)||40}px;
+color:${e.kolor||"#222"};
+font-family:${e.czcionka||"Arial, sans-serif"};
+text-align:${e.wyrownanie||"left"};
+">
+${esc(e.tekst)}
+</h1>
+
+</div>`;
+    }
+
+
+    if(e.typ==="tekst"){
+
+        return `
+<div class="element" data-id="${id}">
+
+<p style="
+font-size:${Number(e.rozmiar)||18}px;
+color:${e.kolor||"#222"};
+font-family:${e.czcionka||"Arial, sans-serif"};
+text-align:${e.wyrownanie||"left"};
+">
+${esc(e.tekst)}
+</p>
+
+</div>`;
+    }
+
+
+    if(e.typ==="obrazek"){
+
+        if(e.src){
+
+            return `
+<div class="element" data-id="${id}">
+
+<img
+src="${esc(e.src)}"
+style="width:${Number(e.szerokosc)||100}%"
+alt="Zdjęcie">
+
+</div>`;
+        }
+
+        if(eksport)
+            return "";
+
+        return `
+<div class="element" data-id="${id}">
+
+<div class="miejsce-na-zdjecie">
+＋ Dodaj zdjęcie
+</div>
+
+</div>`;
+    }
+
+
+    if(e.typ==="galeria"){
+
+        var g=`
+<div class="element" data-id="${id}">
+
+<div class="galeria g${e.ile}">
+`;
+
+
+        e.zdjecia.forEach(
+
+            function(src,i){
+
+                if(src){
+
+                    g+=`
+<div class="galeria-slot">
+
+<img
+src="${esc(src)}"
+alt="Zdjęcie ${i+1}">
+
+</div>`;
+
+                }else if(!eksport){
+
+                    g+=`
+<div class="galeria-slot">
+
+<div class="miejsce-na-zdjecie">
+＋ Zdjęcie ${i+1}
+</div>
+
+</div>`;
+                }
+            }
+        );
+
+        return g+
+            "</div></div>";
+    }
+
+
+    if(e.typ==="przycisk"){
+
+        return `
+<div
+class="element przycisk-element"
+data-id="${id}">
+
+<a
+class="site-button"
+href="${esc(e.link||"#")}"
+style="
+background:${e.kolor||"#1683e8"};
+width:${e.szerokosc||"auto"};
+">
+
+${esc(e.tekst)}
+
+</a>
+
+</div>`;
+    }
+
+
+    if(e.typ==="grupa"){
+
+        var g2=`
+<div class="element" data-id="${id}">
+
+<div
+class="grupa-przyciskow"
+style="
+gap:${Number(e.odstep)||12}px;
+justify-content:${e.wyrownanie||"flex-start"};
+">
+`;
+
+
+        e.przyciski.forEach(
+
+            function(p){
+
+                g2+=`
+<a
+class="site-button"
+href="${esc(p.link||"#")}"
+style="background:${p.kolor||"#1683e8"}">
+
+${esc(p.tekst)}
+
+</a>`;
+            }
+        );
+
+        return g2+
+            "</div></div>";
+    }
+
+
+    if(e.typ==="tekstprzycisk"){
+
+        return `
+<div class="element" data-id="${id}">
+
+<div class="tekst-przycisk">
+
+<div class="tp-tekst">
+
+<p style="
+font-size:${Number(e.rozmiar)||18}px;
+color:${e.kolorTekstu||"#222"};
+font-family:${e.czcionka||"Arial, sans-serif"};
+">
+
+${esc(e.tekst)}
+
+</p>
+
+</div>
+
+<div
+class="tp-przycisk"
+style="
+margin-left:${Number(e.odstep)||25}px">
+
+<a
+class="site-button"
+href="${esc(e.link||"#")}"
+style="
+background:${e.kolorPrzycisku||"#1683e8"};
+">
+
+${esc(e.tekstPrzycisku)}
+
+</a>
+
+</div>
+
+</div>
+
+</div>`;
+    }
+
+
+    if(e.typ==="tekstzdjecie"){
+
+        var odwrotnie=
+            e.stronaZdjecia==="lewo";
+
+        return `
+<div class="element" data-id="${id}">
+
+<div
+class="tekst-zdjecie"
+style="${odwrotnie?"flex-direction:row-reverse":""}">
+
+<div class="tz-tekst">
+
+<p style="
+font-size:${Number(e.rozmiar)||18}px;
+color:${e.kolorTekstu||"#222"};
+font-family:${e.czcionka||"Arial, sans-serif"};
+text-align:${e.wyrownanie||"left"};
+white-space:pre-line;
+">
+
+${esc(e.tekst)}
+
+</p>
+
+</div>
+
+<div
+class="tz-zdjecie"
+style="
+flex-basis:${Number(e.szerokoscZdjecia)||42}%">
+
+${
+e.src
+?
+`<img src="${esc(e.src)}" alt="Zdjęcie">`
+:
+eksport
+?
+""
+:
+`<div class="miejsce-na-zdjecie">
+＋ Dodaj zdjęcie
+</div>`
+}
+
+</div>
+
+</div>
+
+</div>`;
+    }
+
+
+    if(e.typ==="separator"){
+
+        return `
+<div class="element" data-id="${id}">
+
+<hr class="separator">
+
+</div>`;
+    }
+
+
+    if(e.typ==="spacer"){
+
+        return `
+<div class="element" data-id="${id}">
+
+<div
+class="spacer"
+style="height:${Number(e.wysokosc)||60}px">
+</div>
+
+</div>`;
+    }
+
+
+    return "";
+}
+
+
+/* =========================================================
+   RENDER
+========================================================= */
+
+function renderuj(){
+
+    var s=
+        strony[aktualnaStrona];
+
+    var kontener=
+        document.getElementById(
+            "strona"
+        );
+
+    kontener.style.background=
+        s.tlo||"#fff";
+
+    kontener.style.fontFamily=
+        s.czcionka||
+        "Arial, sans-serif";
+
+    kontener.innerHTML="";
+
+
+    s.elementy.forEach(
+
+        function(e){
+
+            kontener.insertAdjacentHTML(
+
+                "beforeend",
+
+                htmlElementu(
+                    e,
+                    false
+                )
+
+            );
+        }
+    );
+
+
+    document.getElementById(
+        "kolorTla"
+    ).value=
+        s.tlo||"#fff";
+
+
+    document.getElementById(
+        "czcionkaTla"
+    ).value=
+        s.czcionka||
+        "Arial, sans-serif";
+
+
+    renderujListeStron();
+
+    renderujPasekPodstron();
+
+    dodajObslugeKlikniec();
+
+    zaznaczAktywny();
+}
+
+
+/* =========================================================
+   PODSTRONY — PANEL LEWY
+========================================================= */
+
+function renderujListeStron(){
+
+    var lista=
+        document.getElementById(
+            "stronyLista"
+        );
+
+    lista.innerHTML="";
+
+
+    strony.forEach(
+
+        function(s,index){
+
+            var w=
+                document.createElement(
+                    "div"
+                );
+
+            w.className=
+                "strona-tab";
+
+
+            var b=
+                document.createElement(
+                    "button"
+                );
+
+            b.textContent=s.nazwa;
+
+
+            if(index===aktualnaStrona){
+
+                b.classList.add(
+                    "aktywna"
+                );
+            }
+
+
+            b.onclick=function(){
+
+                if(
+                    index!==
+                    aktualnaStrona
+                ){
+
+                    zapiszHistorie();
+                }
+
+                aktualnaStrona=index;
+
+                aktywny=null;
+
+                poZmianie();
+
+                pokazEdycje(null);
+            };
+
+
+            var usun=
+                document.createElement(
+                    "button"
+                );
+
+            usun.textContent="×";
+
+            usun.className=
+                "usun-strone";
+
+
+            usun.onclick=function(){
+
+                if(strony.length===1){
+
+                    alert(
+                        "Musi zostać co najmniej jedna strona."
+                    );
+
+                    return;
+                }
+
+
+                if(
+                    !confirm(
+                        'Usunąć podstronę "'+
+                        s.nazwa+
+                        '"?'
+                    )
+                ){
+
+                    return;
+                }
+
+
+                zapiszHistorie();
+
+                strony.splice(
+                    index,
+                    1
+                );
+
+
+                if(
+                    aktualnaStrona>=
+                    strony.length
+                ){
+
+                    aktualnaStrona=
+                        strony.length-1;
+                }
+
+
+                aktywny=null;
+
+                poZmianie();
+
+                pokazEdycje(null);
+            };
+
+
+            w.appendChild(b);
+
+            w.appendChild(usun);
+
+            lista.appendChild(w);
+        }
+    );
+}
+
+
+/* =========================================================
+   PODSTRONY — PASEK NAD PODGLĄDEM
+========================================================= */
+
+function renderujPasekPodstron(){
+
+    var pasek=
+        document.getElementById(
+            "pasekPodstron"
+        );
+
+    /*
+        NAJWAŻNIEJSZA ZMIANA:
+
+        Jeżeli istnieje tylko jedna strona,
+        cały pasek zostaje ukryty.
+
+        Nie tylko przyciski — cały element.
+    */
+
+    if(strony.length<=1){
+
+        pasek.innerHTML="";
+
+        pasek.classList.add(
+            "ukryty"
+        );
+
+        return;
+    }
+
+
+    /*
+        Jeżeli mamy minimum 2 strony,
+        pasek wraca.
+    */
+
+    pasek.classList.remove(
+        "ukryty"
+    );
+
+    pasek.innerHTML="";
+
+
+    strony.forEach(
+
+        function(s,index){
+
+            var b=
+                document.createElement(
+                    "button"
+                );
+
+            b.textContent=s.nazwa;
+
+
+            if(
+                index===
+                aktualnaStrona
+            ){
+
+                b.classList.add(
+                    "aktywna"
+                );
+            }
+
+
+            b.onclick=function(){
+
+                if(
+                    index!==
+                    aktualnaStrona
+                ){
+
+                    zapiszHistorie();
+                }
+
+
+                aktualnaStrona=index;
+
+                aktywny=null;
+
+                poZmianie();
+
+                pokazEdycje(null);
+            };
+
+
+            pasek.appendChild(b);
+        }
+    );
+}
+
+
+/* =========================================================
+   DODAWANIE PODSTRONY
+========================================================= */
+
+function dodajPodstrone(){
+
+    var input=
+        document.getElementById(
+            "nazwaNowejStrony"
+        );
+
+    var nazwa=
+        input.value.trim()||
+        "Nowa strona";
+
+
+    zapiszHistorie();
+
+
+    strony.push({
+
+        nazwa:nazwa,
+
+        tlo:"#ffffff",
+
+        czcionka:
+            "Arial, sans-serif",
+
+        elementy:[]
+
+    });
+
+
+    aktualnaStrona=
+        strony.length-1;
+
+    aktywny=null;
+
+    input.value="";
+
+    poZmianie();
+
+    pokazEdycje(null);
+}
+
+
+/* =========================================================
+   ZDJĘCIA
+========================================================= */
+
+function wybierzPlik(callback){
+
+    var input=
+        document.createElement(
+            "input"
+        );
+
+    input.type="file";
+
+    input.accept="image/*";
+
+
+    input.onchange=function(){
+
+        var plik=
+            input.files[0];
+
+        if(!plik)
+            return;
+
+
+        if(
+            !plik.type.startsWith(
+                "image/"
+            )
+        ){
+
+            alert(
+                "Wybierz plik graficzny."
+            );
+
+            return;
+        }
+
+
+        var reader=
+            new FileReader();
+
+
+        reader.onload=function(e){
+
+            callback(
+                e.target.result
+            );
+        };
+
+
+        reader.readAsDataURL(
+            plik
+        );
+    };
+
+
+    input.click();
+}
+
+
+/* =========================================================
+   KLIKANIE I PRZECIĄGANIE
+========================================================= */
+
+function dodajObslugeKlikniec(){
+
+    document.querySelectorAll(
+        "#strona .element"
+    ).forEach(
+
+        function(dom){
+
+            dom.draggable=true;
+
+
+            dom.addEventListener(
+                "click",
+                function(e){
+
+                    e.stopPropagation();
+
+                    aktywny=
+                        dom.dataset.id;
+
+                    var element=
+                        pobierzElement(
+                            aktywny
+                        );
+
+                    zaznaczAktywny();
+
+                    pokazEdycje(
+                        element
+                    );
+                }
+            );
+
+
+            dom.addEventListener(
+                "dragstart",
+                function(){
+
+                    przeciagany=
+                        dom.dataset.id;
+
+                    dom.classList.add(
+                        "przeciagany"
+                    );
+                }
+            );
+
+
+            dom.addEventListener(
+                "dragend",
+                function(){
+
+                    dom.classList.remove(
+                        "przeciagany"
+                    );
+
+                    przeciagany=null;
+                }
+            );
+
+
+            dom.addEventListener(
+                "dragover",
+                function(e){
+
+                    e.preventDefault();
+                }
+            );
+
+
+            dom.addEventListener(
+                "drop",
+                function(e){
+
+                    e.preventDefault();
+
+                    e.stopPropagation();
+
+
+                    if(
+                        !przeciagany ||
+                        przeciagany===
+                        dom.dataset.id
+                    ){
+
+                        return;
+                    }
+
+
+                    var lista=
+                        strony[
+                            aktualnaStrona
+                        ].elementy;
+
+
+                    var z=
+                        lista.findIndex(
+
+                            function(x){
+
+                                return x.id===
+                                    przeciagany;
+                            }
+                        );
+
+
+                    var na=
+                        lista.findIndex(
+
+                            function(x){
+
+                                return x.id===
+                                    dom.dataset.id;
+                            }
+                        );
+
+
+                    if(z===-1||na===-1)
+                        return;
+
+
+                    zapiszHistorie();
+
+
+                    var przenoszony=
+                        lista.splice(
+                            z,
+                            1
+                        )[0];
+
+
+                    if(z<na)
+                        na--;
+
+
+                    lista.splice(
+                        na,
+                        0,
+                        przenoszony
+                    );
+
+
+                    poZmianie();
+                }
+            );
+        }
+    );
+
+
+    document.querySelectorAll(
+        "#strona .miejsce-na-zdjecie"
+    ).forEach(
+
+        function(miejsce){
+
+            miejsce.addEventListener(
+                "click",
+                function(e){
+
+                    e.stopPropagation();
+
+
+                    var dom=
+                        miejsce.closest(
+                            ".element"
+                        );
+
+
+                    if(!dom)
+                        return;
+
+
+                    var element=
+                        pobierzElement(
+                            dom.dataset.id
+                        );
+
+
+                    if(!element)
+                        return;
+
+
+                    if(
+                        element.typ===
+                        "galeria"
+                    ){
+
+                        var slot=
+                            miejsce.closest(
+                                ".galeria-slot"
+                            );
+
+
+                        var slots=
+                            Array.from(
+                                slot.parentElement.children
+                            );
+
+
+                        var index=
+                            slots.indexOf(
+                                slot
+                            );
+
+
+                        wybierzPlik(
+
+                            function(src){
+
+                                zapiszHistorie();
+
+                                element.zdjecia[
+                                    index
+                                ]=src;
+
+                                poZmianie();
+
+                                pokazEdycje(
+                                    element
+                                );
+                            }
+                        );
+
+                        return;
+                    }
+
+
+                    if(
+                        element.typ===
+                        "tekstzdjecie" ||
+                        element.typ===
+                        "obrazek"
+                    ){
+
+                        wybierzPlik(
+
+                            function(src){
+
+                                zapiszHistorie();
+
+                                element.src=src;
+
+                                poZmianie();
+
+                                pokazEdycje(
+                                    element
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        }
+    );
+}
+
+
+function zaznaczAktywny(){
+
+    document.querySelectorAll(
+        "#strona .element"
+    ).forEach(
+
+        function(el){
+
+            el.classList.toggle(
+
+                "aktywny",
+
+                el.dataset.id===
+                aktywny
+
+            );
+        }
+    );
+}
+
+
+/* =========================================================
+   EDYCJA
+========================================================= */
+
+function pole(
+    label,
+    id,
+    value,
+    type
+){
+
+    return `
+<label>${label}</label>
+
+<input
+id="${id}"
+type="${type||"text"}"
+value="${esc(value)}">
+`;
+}
+
+
+function pokazEdycje(e){
+
+    blokadaHistoriiEdycji=false;
+
+
+    var panel=
+        document.getElementById(
+            "panelEdycji"
+        );
+
+
+    if(!e){
+
+        panel.innerHTML=
+            "<p>Kliknij element, aby go edytować.</p>";
+
+        return;
+    }
+
+
+    var html="";
+
+
+    if(
+        e.typ==="naglowek" ||
+        e.typ==="tekst"
+    ){
+
+        html+=
+            e.typ==="naglowek"
+            ?
+            pole(
+                "Tekst",
+                "tekst",
+                e.tekst
+            )
+            :
+            `
+<label>Treść</label>
+
+<textarea id="tekst">
+${esc(e.tekst)}
+</textarea>
+`;
+
+
+        html+=pole(
+            "Rozmiar czcionki",
+            "rozmiar",
+            e.rozmiar,
+            "number"
+        );
+
+
+        html+=pole(
+            "Kolor",
+            "kolor",
+            e.kolor,
+            "color"
+        );
+
+
+        html+=`
+
+<label>Czcionka</label>
+
+<select id="czcionka">
+
+<option value="Arial, sans-serif">
+Arial
+</option>
+
+<option value="Georgia, serif">
+Georgia
+</option>
+
+<option value="Verdana, sans-serif">
+Verdana
+</option>
+
+</select>
+
+
+<label>Wyrównanie</label>
+
+<select id="wyrownanie">
+
+<option value="left">
+Lewo
+</option>
+
+<option value="center">
+Środek
+</option>
+
+<option value="right">
+Prawo
+</option>
+
+</select>
+`;
+    }
+
+
+    if(e.typ==="obrazek"){
+
+        html+=pole(
+            "Szerokość (%)",
+            "szerokosc",
+            e.szerokosc,
+            "number"
+        );
+
+
+        html+=`
+
+<button
+class="niebieski"
+id="zmienZdjecie">
+
+🖼️ Wybierz inne zdjęcie
+
+</button>
+`;
+    }
+
+
+    if(e.typ==="galeria"){
+
+        html+=`
+
+<p style="
+font-size:13px;
+color:#666">
+
+Kliknij zdjęcie lub wybierz plik.
+
+</p>
+`;
+
+
+        e.zdjecia.forEach(
+
+            function(src,i){
+
+                html+=`
+
+<label>
+Zdjęcie ${i+1}
+</label>
+
+<input
+type="file"
+accept="image/*"
+data-galeria="${i}">
+
+`;
+            }
+        );
+    }
+
+
+    if(e.typ==="przycisk"){
+
+        html+=pole(
+            "Tekst",
+            "tekst",
+            e.tekst
+        );
+
+
+        html+=pole(
+            "Link",
+            "link",
+            e.link
+        );
+
+
+        html+=pole(
+            "Kolor",
+            "kolor",
+            e.kolor,
+            "color"
+        );
+
+
+        html+=`
+
+<label>Szerokość</label>
+
+<select id="szerokosc">
+
+<option value="auto">
+Automatyczna
+</option>
+
+<option value="150px">
+150 px
+</option>
+
+<option value="200px">
+200 px
+</option>
+
+<option value="250px">
+250 px
+</option>
+
+<option value="300px">
+300 px
+</option>
+
+</select>
+`;
+    }
+
+
+    if(e.typ==="grupa"){
+
+        html+=`
+
+<label>Ułożenie</label>
+
+<select id="wyrownanie">
+
+<option value="flex-start">
+Lewo
+</option>
+
+<option value="center">
+Środek
+</option>
+
+<option value="flex-end">
+Prawo
+</option>
+
+</select>
+`;
+
+
+        html+=pole(
+            "Odstęp",
+            "odstep",
+            e.odstep,
+            "number"
+        );
+
+
+        html+=`
+
+<button
+class="niebieski"
+id="dodajPrzyciskGrupy">
+
+➕ Dodaj przycisk
+
+</button>
+`;
+
+
+        e.przyciski.forEach(
+
+            function(p,i){
+
+                html+=`
+
+<div style="
+background:#f5f5f5;
+padding:10px;
+border-radius:8px;
+margin-bottom:8px">
+
+<b>Przycisk ${i+1}</b>
+
+${pole(
+    "Tekst",
+    "gt"+i,
+    p.tekst
+)}
+
+${pole(
+    "Link",
+    "gl"+i,
+    p.link
+)}
+
+${pole(
+    "Kolor",
+    "gc"+i,
+    p.kolor,
+    "color"
+)}
+
+<button
+class="usun"
+data-usun-przycisk="${i}">
+
+Usuń ten przycisk
+
+</button>
+
+</div>
+`;
+            }
+        );
+    }
+
+
+    if(e.typ==="tekstprzycisk"){
+
+        html+=`
+
+<h3>📝 Tekst</h3>
+
+<label>Treść</label>
+
+<textarea id="tekst">
+${esc(e.tekst)}
+</textarea>
+`;
+
+
+        html+=pole(
+            "Rozmiar czcionki",
+            "rozmiar",
+            e.rozmiar,
+            "number"
+        );
+
+
+        html+=pole(
+            "Kolor tekstu",
+            "kolorTekstu",
+            e.kolorTekstu,
+            "color"
+        );
+
+
+        html+=`
+
+<label>Czcionka</label>
+
+<select id="czcionka">
+
+<option value="Arial, sans-serif">
+Arial
+</option>
+
+<option value="Georgia, serif">
+Georgia
+</option>
+
+<option value="Verdana, sans-serif">
+Verdana
+</option>
+
+</select>
+
+<hr>
+
+<h3>🔘 Przycisk</h3>
+`;
+
+
+        html+=pole(
+            "Tekst przycisku",
+            "tekstPrzycisku",
+            e.tekstPrzycisku
+        );
+
+
+        html+=pole(
+            "Link",
+            "link",
+            e.link
+        );
+
+
+        html+=pole(
+            "Kolor przycisku",
+            "kolorPrzycisku",
+            e.kolorPrzycisku,
+            "color"
+        );
+
+
+        html+=pole(
+            "Odstęp",
+            "odstep",
+            e.odstep,
+            "number"
+        );
+    }
+
+
+    if(e.typ==="tekstzdjecie"){
+
+        html+=`
+
+<h3>📝 Tekst</h3>
+
+<label>Treść</label>
+
+<textarea id="tekst">
+${esc(e.tekst)}
+</textarea>
+`;
+
+
+        html+=pole(
+            "Rozmiar czcionki",
+            "rozmiar",
+            e.rozmiar,
+            "number"
+        );
+
+
+        html+=pole(
+            "Kolor tekstu",
+            "kolorTekstu",
+            e.kolorTekstu,
+            "color"
+        );
+
+
+        html+=`
+
+<label>Czcionka</label>
+
+<select id="czcionka">
+
+<option value="Arial, sans-serif">
+Arial
+</option>
+
+<option value="Georgia, serif">
+Georgia
+</option>
+
+<option value="Verdana, sans-serif">
+Verdana
+</option>
+
+</select>
+
+
+<label>
+Wyrównanie tekstu
+</label>
+
+<select id="wyrownanie">
+
+<option value="left">
+Lewo
+</option>
+
+<option value="center">
+Środek
+</option>
+
+<option value="right">
+Prawo
+</option>
+
+</select>
+
+<hr>
+
+<h3>🖼️ Zdjęcie</h3>
+
+<button
+class="niebieski"
+id="zmienZdjecie">
+
+🖼️ Wybierz zdjęcie
+
+</button>
+
+
+<label>
+Szerokość zdjęcia (%)
+</label>
+
+<input
+id="szerokoscZdjecia"
+type="number"
+min="20"
+max="70"
+value="${Number(e.szerokoscZdjecia)||42}">
+
+
+<label>
+Położenie zdjęcia
+</label>
+
+<select id="stronaZdjecia">
+
+<option value="prawo">
+Po prawej
+</option>
+
+<option value="lewo">
+Po lewej
+</option>
+
+</select>
+`;
+    }
+
+
+    if(e.typ==="spacer"){
+
+        html+=pole(
+            "Wysokość odstępu (px)",
+            "wysokosc",
+            e.wysokosc,
+            "number"
+        );
+    }
+
+
+    html+=`
+
+<br>
+
+<button
+class="usun"
+id="usunElement">
+
+🗑️ Usuń element
+
+</button>
+`;
+
+
+    panel.innerHTML=html;
+
+
+    function podlacz(
+        id,
+        nazwa,
+        event
+    ){
+
+        var d=
+            document.getElementById(id);
+
+        if(!d)
+            return;
+
+
+        var typ=d.type;
+
+
+        if(
+            event==="change" ||
+            typ==="color"
+        ){
+
+            d.addEventListener(
+                "input",
+                function(){
+
+                    przygotujHistorieDlaPola();
+
+                    e[nazwa]=d.value;
+
+                    poZmianie();
+                }
+            );
+
+
+            d.addEventListener(
+                "change",
+                function(){
+
+                    if(
+                        !blokadaHistoriiEdycji
+                    ){
+
+                        zapiszHistorie();
+                    }
+
+
+                    e[nazwa]=
+                        d.value;
+
+                    poZmianie();
+
+                    zakonczHistorieDlaPola();
+                }
+            );
+
+
+            d.addEventListener(
+                "blur",
+                function(){
+
+                    zakonczHistorieDlaPola();
+                }
+            );
+
+
+            return;
+        }
+
+
+        d.addEventListener(
+            "input",
+            function(){
+
+                przygotujHistorieDlaPola();
+
+                e[nazwa]=
+                    d.value;
+
+                poZmianie();
+            }
+        );
+
+
+        d.addEventListener(
+            "blur",
+            function(){
+
+                zakonczHistorieDlaPola();
+            }
+        );
+    }
+
+
+    if(
+        e.typ==="naglowek" ||
+        e.typ==="tekst"
+    ){
+
+        podlacz(
+            "tekst",
+            "tekst"
+        );
+
+        podlacz(
+            "rozmiar",
+            "rozmiar"
+        );
+
+        podlacz(
+            "kolor",
+            "kolor",
+            "change"
+        );
+
+        podlacz(
+            "czcionka",
+            "czcionka",
+            "change"
+        );
+
+        podlacz(
+            "wyrownanie",
+            "wyrownanie",
+            "change"
+        );
+
+
+        document.getElementById(
+            "czcionka"
+        ).value=
+            e.czcionka||
+            "Arial, sans-serif";
+
+
+        document.getElementById(
+            "wyrownanie"
+        ).value=
+            e.wyrownanie||
+            "left";
+    }
+
+
+    if(e.typ==="obrazek"){
+
+        podlacz(
+            "szerokosc",
+            "szerokosc"
+        );
+
+
+        document.getElementById(
+            "zmienZdjecie"
+        ).onclick=function(){
+
+            wybierzPlik(
+
+                function(src){
+
+                    zapiszHistorie();
+
+                    e.src=src;
+
+                    poZmianie();
+
+                    pokazEdycje(e);
+                }
+            );
+        };
+    }
+
+
+    if(e.typ==="galeria"){
+
+        panel.querySelectorAll(
+            'input[type="file"][data-galeria]'
+        ).forEach(
+
+            function(input){
+
+                input.addEventListener(
+                    "change",
+                    function(){
+
+                        var plik=
+                            input.files[0];
+
+                        if(!plik)
+                            return;
+
+
+                        var index=
+                            Number(
+                                input.dataset.galeria
+                            );
+
+
+                        var reader=
+                            new FileReader();
+
+
+                        reader.onload=
+                            function(ev){
+
+                                zapiszHistorie();
+
+                                e.zdjecia[
+                                    index
+                                ]=
+                                    ev.target.result;
+
+                                poZmianie();
+
+                                pokazEdycje(e);
+                            };
+
+
+                        reader.readAsDataURL(
+                            plik
+                        );
+                    }
+                );
+            }
+        );
+    }
+
+
+    if(e.typ==="przycisk"){
+
+        podlacz(
+            "tekst",
+            "tekst"
+        );
+
+        podlacz(
+            "link",
+            "link"
+        );
+
+        podlacz(
+            "kolor",
+            "kolor",
+            "change"
+        );
+
+        podlacz(
+            "szerokosc",
+            "szerokosc",
+            "change"
+        );
+
+
+        document.getElementById(
+            "szerokosc"
+        ).value=
+            e.szerokosc||
+            "auto";
+    }
+
+
+    if(e.typ==="grupa"){
+
+        var wyr=
+            document.getElementById(
+                "wyrownanie"
+            );
+
+
+        wyr.value=
+            e.wyrownanie||
+            "flex-start";
+
+
+        wyr.onchange=function(){
+
+            zapiszHistorie();
+
+            e.wyrownanie=
+                this.value;
+
+            poZmianie();
+
+            pokazEdycje(e);
+        };
+
+
+        var od=
+            document.getElementById(
+                "odstep"
+            );
+
+
+        od.oninput=function(){
+
+            przygotujHistorieDlaPola();
+
+            e.odstep=
+                this.value;
+
+            poZmianie();
+        };
+
+
+        od.onblur=function(){
+
+            zakonczHistorieDlaPola();
+
+        };
+
+
+        document.getElementById(
+            "dodajPrzyciskGrupy"
+        ).onclick=function(){
+
+            zapiszHistorie();
+
+
+            e.przyciski.push({
+
+                tekst:"Nowy przycisk",
+
+                link:"#",
+
+                kolor:"#1683e8"
+
+            });
+
+
+            poZmianie();
+
+            pokazEdycje(e);
+        };
+
+
+        e.przyciski.forEach(
+
+            function(p,i){
+
+                var t=
+                    document.getElementById(
+                        "gt"+i
+                    );
+
+                var l=
+                    document.getElementById(
+                        "gl"+i
+                    );
+
+                var c=
+                    document.getElementById(
+                        "gc"+i
+                    );
+
+
+                var zapisanoT=false;
+
+                var zapisanoL=false;
+
+                var zapisanoC=false;
+
+
+                if(t){
+
+                    t.oninput=function(){
+
+                        if(!zapisanoT){
+
+                            zapiszHistorie();
+
+                            zapisanoT=true;
+                        }
+
+                        p.tekst=
+                            this.value;
+
+                        poZmianie();
+                    };
+
+
+                    t.onblur=function(){
+
+                        zapisanoT=false;
+
+                    };
+                }
+
+
+                if(l){
+
+                    l.oninput=function(){
+
+                        if(!zapisanoL){
+
+                            zapiszHistorie();
+
+                            zapisanoL=true;
+                        }
+
+                        p.link=
+                            this.value;
+
+                        poZmianie();
+                    };
+
+
+                    l.onblur=function(){
+
+                        zapisanoL=false;
+
+                    };
+                }
+
+
+                if(c){
+
+                    c.oninput=function(){
+
+                        if(!zapisanoC){
+
+                            zapiszHistorie();
+
+                            zapisanoC=true;
+                        }
+
+                        p.kolor=
+                            this.value;
+
+                        poZmianie();
+                    };
+
+
+                    c.onchange=function(){
+
+                        zapisanoC=false;
+
+                    };
+
+
+                    c.onblur=function(){
+
+                        zapisanoC=false;
+
+                    };
+                }
+            }
+        );
+
+
+        panel.querySelectorAll(
+            "[data-usun-przycisk]"
+        ).forEach(
+
+            function(b){
+
+                b.onclick=function(){
+
+                    var i=
+                        Number(
+                            b.dataset.usunPrzycisk
+                        );
+
+
+                    zapiszHistorie();
+
+
+                    e.przyciski.splice(
+                        i,
+                        1
+                    );
+
+
+                    poZmianie();
+
+                    pokazEdycje(e);
+                };
+            }
+        );
+    }
+
+
+    if(e.typ==="tekstprzycisk"){
+
+        podlacz(
+            "tekst",
+            "tekst"
+        );
+
+        podlacz(
+            "rozmiar",
+            "rozmiar"
+        );
+
+        podlacz(
+            "kolorTekstu",
+            "kolorTekstu",
+            "change"
+        );
+
+        podlacz(
+            "czcionka",
+            "czcionka",
+            "change"
+        );
+
+        podlacz(
+            "tekstPrzycisku",
+            "tekstPrzycisku"
+        );
+
+        podlacz(
+            "link",
+            "link"
+        );
+
+        podlacz(
+            "kolorPrzycisku",
+            "kolorPrzycisku",
+            "change"
+        );
+
+        podlacz(
+            "odstep",
+            "odstep"
+        );
+
+
+        document.getElementById(
+            "czcionka"
+        ).value=
+            e.czcionka||
+            "Arial, sans-serif";
+    }
+
+
+    if(e.typ==="tekstzdjecie"){
+
+        podlacz(
+            "tekst",
+            "tekst"
+        );
+
+        podlacz(
+            "rozmiar",
+            "rozmiar"
+        );
+
+        podlacz(
+            "kolorTekstu",
+            "kolorTekstu",
+            "change"
+        );
+
+        podlacz(
+            "czcionka",
+            "czcionka",
+            "change"
+        );
+
+        podlacz(
+            "wyrownanie",
+            "wyrownanie",
+            "change"
+        );
+
+        podlacz(
+            "szerokoscZdjecia",
+            "szerokoscZdjecia"
+        );
+
+        podlacz(
+            "stronaZdjecia",
+            "stronaZdjecia",
+            "change"
+        );
+
+
+        document.getElementById(
+            "czcionka"
+        ).value=
+            e.czcionka||
+            "Arial, sans-serif";
+
+
+        document.getElementById(
+            "wyrownanie"
+        ).value=
+            e.wyrownanie||
+            "left";
+
+
+        document.getElementById(
+            "stronaZdjecia"
+        ).value=
+            e.stronaZdjecia||
+            "prawo";
+
+
+        document.getElementById(
+            "zmienZdjecie"
+        ).onclick=function(){
+
+            wybierzPlik(
+
+                function(src){
+
+                    zapiszHistorie();
+
+                    e.src=src;
+
+                    poZmianie();
+
+                    pokazEdycje(e);
+                }
+            );
+        };
+    }
+
+
+    if(e.typ==="spacer"){
+
+        podlacz(
+            "wysokosc",
+            "wysokosc"
+        );
+    }
+
+
+    document.getElementById(
+        "usunElement"
+    ).onclick=function(){
+
+        zapiszHistorie();
+
+
+        strony[
+            aktualnaStrona
+        ].elementy=
+            strony[
+                aktualnaStrona
+            ].elementy.filter(
+
+                function(x){
+
+                    return x.id!==e.id;
+
+                }
+            );
+
+
+        aktywny=null;
+
+        poZmianie();
+
+        pokazEdycje(null);
+    };
+}
+
+
+/* =========================================================
+   TŁO I CZCIONKA
+========================================================= */
+
+var kolorTla=
+    document.getElementById(
+        "kolorTla"
+    );
+
+
+var czcionkaTla=
+    document.getElementById(
+        "czcionkaTla"
+    );
+
+
+var historiaKoloruTla=false;
+
+
+kolorTla.addEventListener(
+    "input",
+    function(){
+
+        if(!historiaKoloruTla){
+
+            zapiszHistorie();
+
+            historiaKoloruTla=true;
+        }
+
+
+        strony[
+            aktualnaStrona
+        ].tlo=this.value;
+
+
+        poZmianie();
+    }
+);
+
+
+kolorTla.addEventListener(
+    "change",
+    function(){
+
+        historiaKoloruTla=false;
+
+    }
+);
+
+
+kolorTla.addEventListener(
+    "blur",
+    function(){
+
+        historiaKoloruTla=false;
+
+    }
+);
+
+
+czcionkaTla.addEventListener(
+    "change",
+    function(){
+
+        zapiszHistorie();
+
+
+        strony[
+            aktualnaStrona
+        ].czcionka=
+            this.value;
+
+
+        poZmianie();
+    }
+);
+
+
+/* =========================================================
+   KLIK W PUSTE MIEJSCE
+========================================================= */
+
+document.getElementById(
+    "strona"
+).addEventListener(
+    "click",
+    function(){
+
+        aktywny=null;
+
+        zaznaczAktywny();
+
+        pokazEdycje(null);
+
+    }
+);
+
+
+/* =========================================================
+   WYCZYŚĆ STRONĘ
+========================================================= */
+
+function wyczyscStrone(){
+
+    if(
+        !confirm(
+            "Czy na pewno usunąć całą bieżącą stronę?"
+        )
+    ){
+
+        return;
+    }
+
+
+    zapiszHistorie();
+
+
+    strony[
+        aktualnaStrona
+    ].elementy=[];
+
+
+    aktywny=null;
+
+    poZmianie();
+
+    pokazEdycje(null);
+}
+
+
+/* =========================================================
+   INSTRUKCJA
+========================================================= */
+
+function pokazInstrukcje(){
+
+    document.getElementById(
+        "instrukcja"
+    ).style.display="flex";
+}
+
+
+function zamknijInstrukcje(){
+
+    document.getElementById(
+        "instrukcja"
+    ).style.display="none";
+}
+
+
+/* =========================================================
+   EKSPORT
+========================================================= */
+
+function pobierzStrone(){
+
+    var nav="";
+
+    var content="";
+
+
+    /*
+        Pasek nawigacji jest tworzony
+        TYLKO wtedy, gdy są minimum
+        dwie podstrony.
+    */
+
+    if(strony.length>1){
+
+        nav=`
+<nav class="site-export-nav">
+`;
+
+
+        strony.forEach(
+
+            function(s,index){
+
+                nav+=`
+
+<button
+class="${index===0?"active":""}"
+data-page="${index}">
+
+${esc(s.nazwa)}
+
+</button>
+
+`;
+            }
+        );
+
+
+        nav+=`
+</nav>
+`;
+    }
+
+
+    strony.forEach(
+
+        function(s,index){
+
+            content+=`
+
+<section
+class="site-export-page ${index===0?"active":""}"
+data-page="${index}"
+style="
+background:${s.tlo||"#fff"};
+font-family:${s.czcionka||"Arial, sans-serif"};
+">
+`;
+
+
+            s.elementy.forEach(
+
+                function(e){
+
+                    content+=
+                        htmlElementu(
+                            e,
+                            true
+                        );
+                }
+            );
+
+
+            content+=
+                "</section>";
+        }
+    );
+
+
+    var html=`
+
+<!DOCTYPE html>
+
+<html lang="pl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Moja strona</title>
+
+
+<style>
+
+body{
+margin:0;
+padding:30px;
+background:#eee;
+font-family:Arial,sans-serif
+}
+
+
+/* =========================================================
+   NAWIGACJA PODSTRON W EKSPORCIE
+========================================================= */
+
+.site-export-nav{
+max-width:1050px;
+margin:0 auto 18px;
+background:#fff;
+padding:10px;
+border-radius:10px;
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+box-shadow:0 2px 8px #0002
+}
+
+
+.site-export-nav button{
+border:0;
+padding:10px 14px;
+border-radius:7px;
+background:#eee;
+cursor:pointer
+}
+
+
+.site-export-nav button.active{
+background:#1683e8;
+color:#fff
+}
+
+
+.site-export-page{
+max-width:1050px;
+margin:auto;
+padding:45px;
+border-radius:10px;
+min-height:750px;
+display:none;
+box-shadow:0 2px 12px #0002
+}
+
+
+.site-export-page.active{
+display:block
+}
+
+
+.element{
+padding:10px;
+margin-bottom:10px
+}
+
+
+.element h1{
+margin:0
+}
+
+
+.element p{
+line-height:1.5;
+white-space:pre-line
+}
+
+
+.element img{
+display:block;
+max-width:100%;
+height:auto;
+margin:auto;
+border-radius:10px
+}
+
+
+.galeria{
+display:grid;
+gap:12px
+}
+
+
+.galeria.g2{
+grid-template-columns:repeat(2,1fr)
+}
+
+
+.galeria.g3{
+grid-template-columns:repeat(3,1fr)
+}
+
+
+.galeria.g4{
+grid-template-columns:repeat(4,1fr)
+}
+
+
+.galeria img{
+width:100%;
+height:210px;
+object-fit:cover
+}
+
+
+.grupa-przyciskow{
+display:flex;
+gap:12px;
+flex-wrap:wrap
+}
+
+
+.site-button{
+display:block;
+min-width:120px;
+padding:14px 28px;
+color:#fff;
+text-decoration:none;
+border-radius:8px;
+text-align:center
+}
+
+
+.tekst-przycisk{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px
+}
+
+
+.tekst-przycisk .tp-tekst{
+flex:1;
+min-width:0
+}
+
+
+.tekst-zdjecie{
+display:flex;
+align-items:center;
+gap:30px
+}
+
+
+.tekst-zdjecie .tz-tekst{
+flex:1;
+min-width:0
+}
+
+
+.tekst-zdjecie .tz-zdjecie{
+flex:0 0 42%;
+min-width:0
+}
+
+
+.tekst-zdjecie .tz-zdjecie img{
+width:100%;
+max-height:400px;
+object-fit:cover
+}
+
+
+.separator{
+border:0;
+border-top:2px solid #ccc
+}
+
+
+.spacer{
+min-height:60px
+}
+
+
+@media(max-width:600px){
+
+body{
+padding:10px
+}
+
+
+.site-export-page{
+padding:20px;
+min-height:650px
+}
+
+
+.galeria.g3,
+.galeria.g4{
+grid-template-columns:repeat(2,1fr)
+}
+
+
+.tekst-przycisk,
+.tekst-zdjecie{
+flex-direction:column!important;
+align-items:stretch
+}
+
+
+.tekst-przycisk .site-button{
+width:100%
+}
+
+
+.tekst-zdjecie .tz-zdjecie{
+flex:1
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+${nav}
+
+${content}
+
+</body>
+
+</html>
+`;
+
+
+    var parser=
+        new DOMParser();
+
+
+    var doc=
+        parser.parseFromString(
+            html,
+            "text/html"
+        );
+
+
+    /*
+        Skrypt nawigacji jest potrzebny
+        tylko wtedy, gdy istnieje więcej
+        niż jedna podstrona.
+    */
+
+    if(strony.length>1){
+
+        var script=
+            doc.createElement(
+                "script"
+            );
+
+
+        script.textContent=
+"(function(){"+
+
+"var nav=document.querySelectorAll('.site-export-nav button');"+
+
+"var pages=document.querySelectorAll('.site-export-page');"+
+
+"function show(index){"+
+
+"nav.forEach(function(button,i){"+
+
+"button.classList.toggle('active',i===index);"+
+
+"});"+
+
+"pages.forEach(function(page,i){"+
+
+"page.classList.toggle('active',i===index);"+
+
+"});"+
+
+"}"+
+
+"nav.forEach(function(button){"+
+
+"button.addEventListener('click',function(){"+
+
+"show(Number(button.dataset.page));"+
+
+"});"+
+
+"});"+
+
+"show(0);"+
+
+"})();";
+
+
+        doc.body.appendChild(
+            script
+        );
+    }
+
+
+    var finalHTML=
+        "<!DOCTYPE html>\n"+
+        doc.documentElement.outerHTML;
+
+
+    var blob=
+        new Blob(
+
+            [finalHTML],
+
+            {
+                type:
+                "text/html;charset=utf-8"
+            }
+
+        );
+
+
+    var url=
+        URL.createObjectURL(
+            blob
+        );
+
+
+    var link=
+        document.createElement(
+            "a"
+        );
+
+
+    link.href=url;
+
+    link.download=
+        "moja-strona.html";
+
+
+    document.body.appendChild(
+        link
+    );
+
+
+    link.click();
+
+    link.remove();
+
+
+    setTimeout(
+
+        function(){
+
+            URL.revokeObjectURL(
+                url
+            );
+
+        },
+
+        1000
+    );
+}
+
+
+/* =========================================================
+   PRZYCISKI
+========================================================= */
+
+document.querySelectorAll(
+    "[data-add]"
+).forEach(
+
+    function(button){
+
+        button.addEventListener(
+            "click",
+            function(){
+
+                dodaj(
+                    button.dataset.add
+                );
+            }
+        );
+    }
+);
+
+
+document.querySelectorAll(
+    "[data-gallery]"
+).forEach(
+
+    function(button){
+
+        button.addEventListener(
+            "click",
+            function(){
+
+                dodajGalerie(
+                    Number(
+                        button.dataset.gallery
+                    )
+                );
+            }
+        );
+    }
+);
+
+
+document.getElementById(
+    "dodajPodstroneBtn"
+).addEventListener(
+    "click",
+    dodajPodstrone
+);
+
+
+document.getElementById(
+    "wyczyscBtn"
+).addEventListener(
+    "click",
+    wyczyscStrone
+);
+
+
+document.getElementById(
+    "instrukcjaBtn"
+).addEventListener(
+    "click",
+    pokazInstrukcje
+);
+
+
+document.getElementById(
+    "zamknijInstrukcje"
+).addEventListener(
+    "click",
+    zamknijInstrukcje
+);
+
+
+document.getElementById(
+    "pobierz"
+).addEventListener(
+    "click",
+    pobierzStrone
+);
+
+
+document.getElementById(
+    "zapisz"
+).addEventListener(
+    "click",
+    function(){
+
+        zapisz();
+
+        alert(
+            "Projekt został zapisany."
+        );
+    }
+);
+
+
+/* =========================================================
+   COFNIJ
+========================================================= */
+
+document.getElementById(
+    "cofnij"
+).addEventListener(
+    "click",
+    function(){
+
+        if(!historia.length)
+            return;
+
+
+        przyszlosc.push(
+            stan()
+        );
+
+
+        przywrocStan(
+            historia.pop()
+        );
+
+
+        blokadaHistoriiEdycji=false;
+
+
+        renderuj();
+
+        zapisz();
+
+        aktualizujHistorie();
+    }
+);
+
+
+/* =========================================================
+   PONÓW
+========================================================= */
+
+document.getElementById(
+    "ponow"
+).addEventListener(
+    "click",
+    function(){
+
+        if(!przyszlosc.length)
+            return;
+
+
+        historia.push(
+            stan()
+        );
+
+
+        przywrocStan(
+            przyszlosc.pop()
+        );
+
+
+        blokadaHistoriiEdycji=false;
+
+
+        renderuj();
+
+        zapisz();
+
+        aktualizujHistorie();
+    }
+);
+
+
+/* =========================================================
+   START
+========================================================= */
+
+wczytaj();
+
+renderuj();
+
+aktualizujHistorie();
+
+
+window.addEventListener(
+    "beforeunload",
+    zapisz
+);
+
+</script>
+
+</body>
+</html>
