@@ -481,6 +481,7 @@ header button:disabled{
 ========================================================= */
 
 .pasek-podstron{
+    width:fit-content;
     max-width:1050px;
     margin:0 auto 15px;
     padding:9px;
@@ -790,6 +791,44 @@ Kliknij element, aby go edytować.
 
 </div>
 
+</div>
+
+
+<!-- =========================================================
+     SZYBKI SAMOUCZEK NA START
+========================================================= -->
+
+<div class="instrukcja" id="szybkiSamouczek">
+
+<div class="okno">
+
+<h2>👋 Witaj w kreatorze stron!</h2>
+
+<p>Krótki samouczek, żeby szybko zacząć:</p>
+
+<div class="krok">
+<b>1. Dodaj elementy</b>
+<p>Użyj przycisków po lewej stronie, aby dodać nagłówki, teksty, zdjęcia, galerie i przyciski.</p>
+</div>
+
+<div class="krok">
+<b>2. Edytuj stronę</b>
+<p>Kliknij element w podglądzie, aby zmienić jego treść i ustawienia.</p>
+</div>
+
+<div class="krok">
+<b>3. Dodawaj podstrony</b>
+<p>Przycisk „Dodaj podstronę” utworzy kolejną stronę. Podstrony pojawią się na pasku nad podglądem.</p>
+</div>
+
+<div class="krok">
+<b>4. Pobierz gotową stronę</b>
+<p>Gdy wszystko będzie gotowe, kliknij „⬇ Pobierz stronę”, aby zapisać stronę jako plik HTML.</p>
+</div>
+
+<button class="zamknij" id="zamknijSzybkiSamouczek">Zaczynamy!</button>
+
+</div>
 </div>
 
 
@@ -2057,6 +2096,7 @@ function renderujPasekPodstron(){
     if(strony.length<=1){
 
         pasek.innerHTML="";
+        pasek.style.background = "#fff";
 
         pasek.classList.add(
             "ukryty"
@@ -2074,6 +2114,9 @@ function renderujPasekPodstron(){
     pasek.classList.remove(
         "ukryty"
     );
+
+    pasek.style.background =
+        strony[aktualnaStrona].tlo || "#fff";
 
     pasek.innerHTML="";
 
@@ -3887,6 +3930,34 @@ function zamknijInstrukcje(){
 
 
 /* =========================================================
+   SZYBKI SAMOUCZEK NA START
+========================================================= */
+
+function pokazSzybkiSamouczek(){
+
+    if(localStorage.getItem("kreator_szybki_samouczek_pokazany") === "1")
+        return;
+
+    document.getElementById(
+        "szybkiSamouczek"
+    ).style.display="flex";
+}
+
+
+function zamknijSzybkiSamouczek(){
+
+    document.getElementById(
+        "szybkiSamouczek"
+    ).style.display="none";
+
+    localStorage.setItem(
+        "kreator_szybki_samouczek_pokazany",
+        "1"
+    );
+}
+
+
+/* =========================================================
    EKSPORT
 ========================================================= */
 
@@ -3991,8 +4062,11 @@ content="width=device-width,initial-scale=1.0">
 
 body{
 margin:0;
-padding:30px;
+padding:0;
 background:#eee;
+width:100%;
+min-width:0;
+overflow-x:hidden;
 font-family:Arial,sans-serif
 }
 
@@ -4002,15 +4076,17 @@ font-family:Arial,sans-serif
 ========================================================= */
 
 .site-export-nav{
+width:fit-content;
 max-width:1050px;
 margin:0 auto 18px;
 background:#fff;
-padding:10px;
+padding:9px;
 border-radius:10px;
+box-shadow:0 2px 8px #0002;
 display:flex;
 gap:7px;
 flex-wrap:wrap;
-box-shadow:0 2px 8px #0002
+box-sizing:border-box
 }
 
 
@@ -4030,13 +4106,15 @@ color:#fff
 
 
 .site-export-page{
-max-width:1050px;
+width:100%;
+max-width:none;
+box-sizing:border-box;
 margin:auto;
 padding:45px;
-border-radius:10px;
+border-radius:0;
 min-height:750px;
 display:none;
-box-shadow:0 2px 12px #0002
+box-shadow:none
 }
 
 
@@ -4171,13 +4249,17 @@ min-height:60px
 @media(max-width:600px){
 
 body{
-padding:10px
+padding:0;
+width:100%;
+overflow-x:hidden
 }
 
 
 .site-export-page{
 padding:20px;
-min-height:650px
+min-height:650px;
+width:100%;
+box-sizing:border-box
 }
 
 
@@ -4254,6 +4336,10 @@ ${content}
 "var pages=document.querySelectorAll('.site-export-page');"+
 
 "function show(index){"+
+
+"var navEl=document.querySelector('.site-export-nav');"+
+
+"if(navEl&&pages[index]){navEl.style.backgroundColor=pages[index].style.backgroundColor||pages[index].style.background||'#fff';}"+
 
 "nav.forEach(function(button,i){"+
 
@@ -4531,6 +4617,20 @@ wczytaj();
 renderuj();
 
 aktualizujHistorie();
+
+
+document.getElementById(
+    "zamknijSzybkiSamouczek"
+).addEventListener(
+    "click",
+    zamknijSzybkiSamouczek
+);
+
+
+setTimeout(
+    pokazSzybkiSamouczek,
+    150
+);
 
 
 window.addEventListener(
